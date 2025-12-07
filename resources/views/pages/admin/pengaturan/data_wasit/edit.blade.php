@@ -1,0 +1,49 @@
+@extends('templates.admin')
+
+@section('title','Pengaturan - Data Waktu')
+
+@section('content')
+
+<!-- dashboard -->
+<div class="row">
+
+    <div class="col-sm-12">
+
+    </div>
+    <div class="col-sm-4 justify-content-center">
+        <div class="card shadow bg-dark">
+            <div class="mt-2 mb-2 ml-4 text-center" style="color: white; font-size:22px;">Pengaturan - Data Waktu(Durasi Permainan)
+            </div>
+        </div>
+        <div class="card shadow p-4">
+            <div class="col-md-12 card">
+            <div class="mt-2 mb-2 ml-4 text-center" style="color: black; font-size:22px;">Data Waktu - Edit
+            </div>
+            <form method="post" action="/admin/data_wasit/{{$dataWasit->id_wasit}}">
+                @method('patch')
+                @csrf
+                <div class="form-group">
+                    <label>Nama Lapangan</label>
+                    <input type="hidden" name="id_wasit"
+                        class="form-control @error ('id_wasit') is-invalid @enderror"
+                        value="{{$dataWasit->id_wasit}}" placeholder="Enter Nama Lapangan">
+                    <input type="text" name="nama_wasit"
+                        class="form-control @error ('nama_wasit') is-invalid @enderror"
+                        value="{{$dataWasit->nama_wasit}}" placeholder="Enter Nama Lapangan">
+                    <div class="invalid-feedback">
+                        Tolong masukkan Nama Lapangan nya!
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="/admin/data_wasit" class="btn btn-secondary">Kembali</a>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- dashboard -->
+
+@endsection
